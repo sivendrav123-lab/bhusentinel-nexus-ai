@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: bhusentinel-nexus-ai
+    runtime: python
+    buildCommand: python -m pip install --upgrade pip && python -m pip install --only-binary=:all: -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
